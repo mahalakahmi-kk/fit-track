@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Nutrition Detector - FitTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="global-bg">
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html" class="active"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+                <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content animate-in">
+            <!-- Header Row: Title + Avatar -->
+            <div class="page-header">
+                <div class="hamburger-btn" onclick="toggleSidebar(event)">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="page-title">
+                    <h1 style="margin: 0;">Nutrition AI 🥑</h1>
+                    <p style="margin: 5px 0 0 0; font-size: 13px; color: var(--text-muted);">Identify foods and track your macros.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" id="avatarTrigger" onclick="toggleDropdown()">A</div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <h4 id="userName">User Name</h4>
+                            <p id="userEmail">user@example.com</p>
+                        </div>
+                        <div class="dropdown-links">
+                            <a href="settings.html"><i class="fas fa-cog"></i> Account Settings</a>
+                            <a href="progress.html"><i class="fas fa-chart-line"></i> Fitness Records</a>
+                            <hr style="border: none; border-top: 1px solid var(--border-glass); margin: 8px 0;">
+                            <a href="#" onclick="logoutUser()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Toggle Buttons -->
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button id="searchModeBtn" class="btn-glass active" onclick="setMode('search')" style="flex: 1; padding: 12px; text-align: center; font-size: 13px;">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button id="scanModeBtn" class="btn-glass" onclick="setMode('scan')" style="flex: 1; padding: 12px; text-align: center; font-size: 13px;">
+                    <i class="fas fa-camera"></i> Scanner
+                </button>
+            </div>
+
+            <!-- Search Bar - Full Width -->
+            <div id="search-section" style="margin-bottom: 25px;">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="foodSearch" placeholder="E.g., Chicken Breast, Apple, Rice..."
+                        onkeyup="if(event.key === 'Enter') detectNutrition()" style="flex: 1; min-width: 0; padding: 14px; border-radius: 12px;">
+                    <button class="btn-primary" onclick="detectNutrition()" style="white-space: nowrap; padding: 14px 18px; border-radius: 12px; flex-shrink: 0;">
+                        <i class="fas fa-search"></i> Identify
+                    </button>
+                </div>
+            </div>
+
+            <div id="scanner-section" class="form-container" style="max-width: 600px; display: none;">
+                <div class="camera-panel" style="margin-top: 0; height: auto;">
+                    <div id="scanner-camera-container" style="width: 100%; height: 300px; background: #000; border-radius: 12px; overflow: hidden; position: relative;">
+                        <video id="scanner-video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                        <canvas id="scanner-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+                        <div class="ai-scanner-line"></div>
+                        <div class="ai-overlay scanning">
+                            <i class="fas fa-eye"></i> Visual AI Active
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px; width: 100%;">
+                        <button class="btn-primary" style="flex: 1;" onclick="startScanner()"><i class="fas fa-play"></i> Start Scan</button>
+                        <button class="btn-glass" onclick="stopScanner()">Stop</button>
+                    </div>
+                </div>
+            </div>
+
+                <div id="errorMsg" style="color: #ef4444; margin-top: 15px; display: none;"></div>
+
+                <div id="nutritionResult" class="nutrition-card" style="display: none;">
+                    <h2 id="foodName" style="margin-bottom: 25px; font-size: 28px; text-transform: capitalize;"></h2>
+
+                    <div class="nutrition-visual">
+                        <div class="inner">
+                            <span
+                                style="font-size: 14px; color: var(--text-muted); text-transform: uppercase;">Calories</span>
+                            <span id="caloriesValue" style="font-size: 32px; font-weight: 800; color: white;"></span>
+                        </div>
+                    </div>
+
+                    <div class="macro-grid">
+                        <div class="macro-item">
+                            <span>Protein</span>
+                            <span style="color: #3b82f6;" id="proteinValue"></span>
+                        </div>
+                        <div class="macro-item">
+                            <span>Carbs</span>
+                            <span style="color: #10b981;" id="carbsValue"></span>
+                        </div>
+                        <div class="macro-item">
+                            <span>Fats</span>
+                            <span style="color: #f59e0b;" id="fatsValue"></span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <label style="color: var(--text-muted);">Amount (g):</label>
+                            <input type="number" id="foodQuantity" value="100" style="width: 80px; text-align: center; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; border-radius: 8px; padding: 5px;" 
+                                   onchange="updateCalculatedNutrition()">
+                        </div>
+                        <button class="btn-primary" style="width: 100%;" onclick="addToLog()">
+                            <i class="fas fa-plus-circle"></i> Add to Daily Log
+                        </button>
+                    </div>
+                </div>
+
+                <div id="recentHistory" style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px;">Recent History</h3>
+                    <div id="historyList" class="history-list">
+                        <!-- History items will be inserted here -->
+                        <div style="text-align: center; color: var(--text-muted); padding: 20px;">No recent logs found.</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <nav class="mobile-nav" style="display: none;">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="workouts.html" class="nav-item">
+        <i class="fas fa-dumbbell"></i>
+        <span>Train</span>
+      </a>
+      <a href="nutrition.html" class="nav-item active">
+        <i class="fas fa-apple-alt"></i>
+        <span>Eat</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <i class="fas fa-robot"></i>
+        <span>AI Coach</span>
+      </a>
+      <a href="bmi.html" class="nav-item">
+        <i class="fas fa-weight"></i>
+        <span>BMI</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Trends</span>
+      </a>
+      <a href="coach.html" class="nav-item">
+        <i class="fas fa-user-tie"></i>
+        <span>Portal</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.js"
+        crossorigin="anonymous"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nutrition.js"></script>
+
+</body>
+
+</html>

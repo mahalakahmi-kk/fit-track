@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>BMI Calculator - FitGenie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="global-bg">
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+    </div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html" class="active"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+                <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content animate-in">
+            <div class="page-header">
+                <div class="hamburger-btn" onclick="toggleSidebar(event)">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="page-title">
+                    <h1>BMI Calculator 🧮</h1>
+                    <p>Track your Body Mass Index securely.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="membership-badge">Elite</div>
+                    <div class="avatar" id="avatarTrigger" onclick="toggleDropdown()">L</div>
+                    
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <h4 id="userName">User Name</h4>
+                            <p id="userEmail">user@example.com</p>
+                        </div>
+                        <div class="dropdown-links">
+                            <a href="settings.html"><i class="fas fa-cog"></i> Account Settings</a>
+                            <a href="progress.html"><i class="fas fa-chart-line"></i> Fitness Records</a>
+                            <hr style="border: none; border-top: 1px solid var(--border-glass); margin: 8px 0;">
+                            <a href="#" onclick="logoutUser()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <input type="number" id="height" placeholder="Height (cm)" style="padding: 16px;">
+                </div>
+                <div class="input-group" style="margin-bottom: 25px;">
+                    <input type="number" id="weightBmi" placeholder="Weight (kg)" style="padding: 16px;">
+                </div>
+                <button class="btn-primary" style="width: 100%; padding: 18px; border-radius: 12px; font-weight: 700;" onclick="calculateBMI()">Calculate BMI</button>
+
+                <div class="glass-panel" style="padding: 20px; text-align: center; margin-top: 20px;">
+                    <h3 id="bmiResult" style="font-size: 24px; margin-bottom: 10px; color: var(--primary);"></h3>
+                    <p id="bmiAdvice" style="color: var(--text-muted); margin-bottom: 20px;"></p>
+                    <button id="saveBmiBtn" class="btn-glass" style="display: none; margin: 0 auto;">Save BMI
+                        Data</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <nav class="mobile-nav" style="display: none;">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="workouts.html" class="nav-item">
+        <i class="fas fa-dumbbell"></i>
+        <span>Train</span>
+      </a>
+      <a href="nutrition.html" class="nav-item">
+        <i class="fas fa-apple-alt"></i>
+        <span>Eat</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <i class="fas fa-robot"></i>
+        <span>AI Coach</span>
+      </a>
+      <a href="bmi.html" class="nav-item active">
+        <i class="fas fa-weight"></i>
+        <span>BMI</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Trends</span>
+      </a>
+      <a href="coach.html" class="nav-item">
+        <i class="fas fa-user-tie"></i>
+        <span>Portal</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <script src="js/auth.js"></script>
+    <script src="js/bmi.js"></script>
+
+</body>
+
+</html>

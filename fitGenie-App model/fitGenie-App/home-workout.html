@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Home Workouts - FitGenie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html" class="active"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+                <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header"
+                style="background: rgba(16, 185, 129, 0.1); padding: 30px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                <div class="page-title">
+                    <h1 style="color: var(--primary);">Home Workouts + AI Coach 🤖</h1>
+                    <p style="font-size: 16px;">Let our advanced AI analyze your form in real-time. No equipment needed.
+                    </p>
+                </div>
+                <div>
+                    <button class="btn-primary" onclick="startGuidedWorkout()"
+                        style="font-size: 18px; padding: 15px 30px; box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);">
+                        <i class="fas fa-play" style="margin-right: 8px;"></i> Start AI-Guided Workout
+                    </button>
+                </div>
+            </div>
+
+            <div id="workoutStatus"
+                style="text-align: center; color: #fff; font-size: 22px; font-weight: bold; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, var(--primary), #3b82f6); border-radius: 12px; display: none; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);">
+                AI Coach is now analyzing your movements...
+            </div>
+
+            <div class="workout-detail-container">
+                <!-- Muscle Visualizer (Left) -->
+                <div class="muscle-visualizer">
+                    <h3 style="margin-bottom: 20px;">Targeted Muscles</h3>
+                    <div
+                        style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <!-- Placeholder body outline -->
+                        <div
+                            style="width: 200px; height: 400px; background: rgba(255,255,255,0.05); border: 1px dashed var(--primary); border-radius: 100px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                            <i class="fas fa-child"
+                                style="font-size: 80px; color: var(--text-muted); opacity: 0.5;"></i>
+                            <p id="muscle-label" style="margin-top: 20px; font-weight: bold; color: var(--primary);">
+                                Hover over an exercise</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercise List (Right) -->
+                <div class="workout-list-container" id="home-exercise-list">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Video Modal -->
+            <div class="workout-modal" id="videoModal">
+                <div class="workout-modal-content">
+                    <div class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="modal-video-container">
+                        <iframe id="modalVideo" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="aspect-ratio: 16/9; border-radius: 12px;"></iframe>
+                    </div>
+                    <div class="modal-info">
+                        <h3 id="modalTitle">Exercise Name</h3>
+                        <div style="display: flex; gap: 20px; margin: 15px 0;">
+                            <span class="btn-glass" style="padding: 5px 15px; font-size: 12px;"><i
+                                    class="fas fa-layer-group"></i> Sets: <strong id="modalSets"></strong></span>
+                            <span class="btn-glass" style="padding: 5px 15px; font-size: 12px;"><i
+                                    class="fas fa-redo"></i> Reps: <strong id="modalReps"></strong></span>
+                        </div>
+                        <p id="modalDesc">Explanation goes here.</p>
+                        <a id="modalProLink" href="#" class="btn-primary" style="margin-top: 20px; display: inline-block; width: 100%; text-align: center;">View Pro Video & Muscle Map</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+  <nav class="mobile-nav" style="display: none;">
+    <a href="dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="workouts.html" class="nav-item active">
+      <i class="fas fa-dumbbell"></i>
+      <span>Train</span>
+    </a>
+    <a href="nutrition.html" class="nav-item">
+      <i class="fas fa-apple-alt"></i>
+      <span>Eat</span>
+    </a>
+    <a href="assistant.html" class="nav-item">
+      <i class="fas fa-robot"></i>
+      <span>AI Coach</span>
+    </a>
+    <a href="bmi.html" class="nav-item">
+      <i class="fas fa-weight"></i>
+      <span>BMI</span>
+    </a>
+    <a href="coach.html" class="nav-item">
+      <i class="fas fa-user-tie"></i>
+      <span>Portal</span>
+    </a>
+    <a href="settings.html" class="nav-item">
+      <i class="fas fa-cog"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <script src="js/auth.js"></script>
+    <script src="js/guided-workout.js"></script>
+    <script src="js/home-data.js"></script>
+    <script>
+        const listContainer = document.getElementById('home-exercise-list');
+        const muscleLabel = document.getElementById('muscle-label');
+        const modal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('modalVideo');
+
+        function renderExercises() {
+            homeWorkouts.forEach(ex => {
+                const item = document.createElement('div');
+                item.className = 'exercise-item';
+
+                item.innerHTML = `
+                    <div class="exercise-info">
+                        <h4>${ex.name}</h4>
+                        <p>${ex.muscleGroup}</p>
+                    </div>
+                    <div class="exercise-stats">
+                        <div><span class="highlight">${ex.sets}</span> SETS | <span class="highlight">${ex.reps}</span> REPS</div>
+                    </div>
+                `;
+
+                item.addEventListener('mouseenter', () => {
+                    muscleLabel.innerText = ex.muscleGroup;
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    muscleLabel.innerText = 'Hover over an exercise';
+                });
+
+                item.onclick = () => openModal(ex);
+
+                listContainer.appendChild(item);
+            });
+        }
+
+        function openModal(exercise) {
+            document.getElementById('modalTitle').innerText = exercise.name;
+            document.getElementById('modalSets').innerText = exercise.sets;
+            document.getElementById('modalReps').innerText = exercise.reps;
+            document.getElementById('modalDesc').innerText = exercise.description;
+
+            // Map exercise name to ID for the pro page
+            let exId = 'pushups';
+            const name = exercise.id.toLowerCase();
+            if (name.includes('pushup') || name.includes('push-up')) exId = 'pushups';
+            else if (name.includes('squat')) exId = 'squats';
+            else if (name.includes('plank')) exId = 'plank';
+            else if (name.includes('burpees')) exId = 'pushups'; // Fallback to pushups for burpees
+            
+            document.getElementById('modalProLink').href = `exercise-detail.html?id=${exId}`;
+
+            videoPlayer.src = exercise.videoUrl + '?autoplay=1';
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            videoPlayer.src = '';
+        }
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        renderExercises();
+    </script>
+    <script>
+        // Reveal status div when workout starts
+        const originalStart = startGuidedWorkout;
+        window.startGuidedWorkout = function () {
+            document.getElementById('workoutStatus').style.display = 'block';
+            originalStart();
+        }
+    </script>
+</body>
+
+</html>

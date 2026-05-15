@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Workouts Hub - FitTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="global-bg">
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html" class="active"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+        <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+        <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content theme-workout-pro animate-in" style="padding: 0;">
+      <div class="workout-pro-container">
+        <div class="page-header" style="padding: 20px 40px; margin-bottom: 0;">
+            <div class="hamburger-btn" onclick="toggleSidebar(event)">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="page-title">
+                <h1 style="font-size: 24px;">Workouts Hub</h1>
+            </div>
+            <div class="user-profile">
+                <div class="membership-badge">Elite</div>
+                <div class="avatar" id="avatarTrigger" onclick="toggleDropdown()">L</div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <h4 id="userName">User Name</h4>
+                        <p id="userEmail">user@example.com</p>
+                    </div>
+                    <div class="dropdown-links">
+                        <a href="settings.html"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="progress.html"><i class="fas fa-chart-line"></i> Fitness Records</a>
+                        <hr style="border: none; border-top: 1px solid var(--border-glass); margin: 8px 0;">
+                        <a href="#" onclick="logoutUser()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Header & Tabs -->
+        <div class="pro-tabs">
+          <div class="pro-tab active">Training</div>
+          <div class="pro-tab">Custom</div>
+          <div class="pro-tab">Database</div>
+          <div class="pro-tab">Report</div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="pro-search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search exercises...">
+        </div>
+
+        <!-- Category Cards -->
+        <div class="workout-categories">
+          
+          <div class="category-card" onclick="location.href='gym.html?cat=chest'">
+            <div class="slanted-banner">
+              <h2>Chest</h2>
+            </div>
+            <img src="img/chest_pro.png" class="muscle-illustration" alt="Chest">
+          </div>
+ 
+          <div class="category-card" onclick="location.href='gym.html?cat=abs'">
+            <div class="slanted-banner">
+              <h2>Abs</h2>
+            </div>
+            <img src="img/abs_pro.png" class="muscle-illustration" alt="Abs">
+          </div>
+ 
+          <div class="category-card" onclick="location.href='gym.html?cat=arms'">
+            <div class="slanted-banner">
+              <h2>Arms</h2>
+            </div>
+            <img src="img/arms_pro.png" class="muscle-illustration" alt="Arms">
+          </div>
+ 
+          <div class="category-card" onclick="location.href='gym.html?cat=back'">
+            <div class="slanted-banner">
+              <h2>Back</h2>
+            </div>
+            <img src="img/back_pro.png" class="muscle-illustration" alt="Back">
+          </div>
+ 
+          <div class="category-card" onclick="location.href='gym.html?cat=legs'">
+            <div class="slanted-banner">
+              <h2>Legs</h2>
+            </div>
+            <img src="img/legs_pro.png" class="muscle-illustration" alt="Legs">
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+    </div>
+
+    <nav class="mobile-nav" style="display: none;">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="workouts.html" class="nav-item active">
+        <i class="fas fa-dumbbell"></i>
+        <span>Train</span>
+      </a>
+      <a href="nutrition.html" class="nav-item">
+        <i class="fas fa-apple-alt"></i>
+        <span>Eat</span>
+      </a>
+      <a href="assistant.html" class="nav-item">
+        <i class="fas fa-robot"></i>
+        <span>AI Coach</span>
+      </a>
+      <a href="bmi.html" class="nav-item">
+        <i class="fas fa-weight"></i>
+        <span>BMI</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Trends</span>
+      </a>
+      <a href="coach.html" class="nav-item">
+        <i class="fas fa-user-tie"></i>
+        <span>Portal</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

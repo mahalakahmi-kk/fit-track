@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>FitGenie AI - Intelligent Coach</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-coach.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="global-bg">
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+        <div class="bg-blob"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+                <li><a href="assistant.html" class="active"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content animate-in">
+            <div class="page-header">
+                <div class="hamburger-btn" onclick="toggleSidebar(event)">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="page-title">
+                    <h1>AI Fitness Mentor 🦾</h1>
+                    <p>Real-time insights and voice-guided training.</p>
+                </div>
+                <div class="user-profile">
+                    <button class="btn-glass" id="voiceToggle" onclick="toggleVoiceOutput()" style="margin-right: 15px;">
+                        <i class="fas fa-volume-up"></i> Voice: ON
+                    </button>
+                    <div class="membership-badge">Elite</div>
+                    <div class="avatar" id="avatarTrigger" onclick="toggleDropdown()">L</div>
+                    
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <h4 id="userName">User Name</h4>
+                            <p id="userEmail">user@example.com</p>
+                        </div>
+                        <div class="dropdown-links">
+                            <a href="settings.html"><i class="fas fa-cog"></i> Account Settings</a>
+                            <a href="progress.html"><i class="fas fa-chart-line"></i> Fitness Records</a>
+                            <hr style="border: none; border-top: 1px solid var(--border-glass); margin: 8px 0;">
+                            <a href="#" onclick="logoutUser()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-dashboard">
+                <!-- Chat Section -->
+                <div class="chat-section">
+                    <div class="ai-orb-container">
+                        <div class="ai-orb" id="aiOrb"></div>
+                    </div>
+                    
+                    <div class="chat-box" id="chatBox">
+                        <div class="message bot">
+                            <div class="bubble">
+                                Greetings! I am your FitGenie AI. How can I assist your fitness journey today? 
+                                <br><small>Try asking: "What should I work on today?" or "Show my BMI status."</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area" style="padding: 20px; background: rgba(0,0,0,0.2);">
+                        <button class="btn-glass" id="micBtn" onclick="startVoiceRecognition()"
+                            style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input type="text" id="userInput" placeholder="Type your question or use the mic..."
+                            style="flex-grow: 1; border-radius: 25px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 0 20px;">
+                        <button class="btn-primary" onclick="handleSend()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <!-- Insights Section -->
+                <div class="insights-section">
+                    <div class="insight-card">
+                        <h4><i class="fas fa-bullseye"></i> Set Your Goal</h4>
+                        <div class="goal-chips" id="goalSelector">
+                            <div class="goal-chip active" onclick="setGoal('Muscle Gain')">Muscle Gain</div>
+                            <div class="goal-chip" onclick="setGoal('Fat Loss')">Fat Loss</div>
+                            <div class="goal-chip" onclick="setGoal('Maintenance')">Maintain</div>
+                        </div>
+                    </div>
+
+                    <div class="macro-dashboard">
+                        <h4><i class="fas fa-chart-pie"></i> Daily Macros</h4>
+                        <div class="macro-bar-container">
+                            <div class="macro-label"><span>Protein</span><span id="pVal">85/150g</span></div>
+                            <div class="macro-bar"><div class="macro-progress" id="pBar" style="width: 56%"></div></div>
+                        </div>
+                        <div class="macro-bar-container">
+                            <div class="macro-label"><span>Carbs</span><span id="cVal">120/250g</span></div>
+                            <div class="macro-bar"><div class="macro-progress" id="cBar" style="width: 48%; background: #3b82f6;"></div></div>
+                        </div>
+                        <div class="macro-bar-container">
+                            <div class="macro-label"><span>Fats</span><span id="fVal">40/70g</span></div>
+                            <div class="macro-bar"><div class="macro-progress" id="fBar" style="width: 57%; background: #fbbf24;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h4><i class="fas fa-tint"></i> Hydration</h4>
+                        <div class="hydration-ui">
+                            <div class="water-controls">
+                                <i class="fas fa-prescription-bottle-alt water-bottle"></i>
+                                <span id="waterLimit">1.2 / 3.0 L</span>
+                                <button class="water-btn" onclick="addWater()"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h4><i class="fas fa-heartbeat"></i> Health Status</h4>
+                        <div class="value" id="bmiDisplay">24.2</div>
+                        <div class="label" id="bmiLabel">Healthy Range</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <nav class="mobile-nav" style="display: none;">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="workouts.html" class="nav-item">
+        <i class="fas fa-dumbbell"></i>
+        <span>Train</span>
+      </a>
+      <a href="nutrition.html" class="nav-item">
+        <i class="fas fa-apple-alt"></i>
+        <span>Eat</span>
+      </a>
+      <a href="assistant.html" class="nav-item active">
+        <i class="fas fa-robot"></i>
+        <span>AI Coach</span>
+      </a>
+      <a href="bmi.html" class="nav-item">
+        <i class="fas fa-weight"></i>
+        <span>BMI</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Trends</span>
+      </a>
+      <a href="coach.html" class="nav-item">
+        <i class="fas fa-user-tie"></i>
+        <span>Portal</span>
+      </a>
+      <a href="settings.html" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <script src="js/auth.js"></script>
+    <script src="js/gym-data.js"></script>
+    <script src="js/assistant.js"></script>
+
+</body>
+
+</html>
+html>

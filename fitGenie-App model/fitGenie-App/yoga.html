@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Yoga - FitGenie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html" class="active"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header" style="margin-bottom: 20px;">
+                <div class="page-title">
+                    <h1>Yoga Practices 🧘‍♀️</h1>
+                    <p>Select from 100 different yoga variations with visual guides.</p>
+                </div>
+                <div class="category-filters" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn-primary" onclick="filterYoga('All')">All</button>
+                    <button class="btn-glass" onclick="filterYoga('Beginner')">Beginner</button>
+                    <button class="btn-glass" onclick="filterYoga('Intermediate')">Intermediate</button>
+                    <button class="btn-glass" onclick="filterYoga('Advanced')">Advanced</button>
+                </div>
+            </div>
+
+            <section class="grid-container" id="yoga-container">
+                <!-- Yoga items will be generated here -->
+            </section>
+
+            <!-- Video Modal -->
+            <div class="workout-modal" id="videoModal">
+                <div class="workout-modal-content">
+                    <div class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="modal-video-container">
+                        <iframe id="modalVideo" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="aspect-ratio: 16/9; border-radius: 12px;"></iframe>
+                    </div>
+                    <div class="modal-info">
+                        <h3 id="modalTitle">Pose Name</h3>
+                        <p id="modalDesc">Explanation goes here.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+  <nav class="mobile-nav" style="display: none;">
+    <a href="dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="workouts.html" class="nav-item active">
+      <i class="fas fa-dumbbell"></i>
+      <span>Train</span>
+    </a>
+    <a href="nutrition.html" class="nav-item">
+      <i class="fas fa-apple-alt"></i>
+      <span>Eat</span>
+    </a>
+    <a href="assistant.html" class="nav-item">
+      <i class="fas fa-robot"></i>
+      <span>AI Coach</span>
+    </a>
+    <a href="bmi.html" class="nav-item">
+      <i class="fas fa-weight"></i>
+      <span>BMI</span>
+    </a>
+    <a href="coach.html" class="nav-item">
+      <i class="fas fa-user-tie"></i>
+      <span>Portal</span>
+    </a>
+    <a href="settings.html" class="nav-item">
+      <i class="fas fa-cog"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <script src="js/auth.js"></script>
+    <script src="js/yoga-data.js"></script>
+    <script>
+        const container = document.getElementById('yoga-container');
+        const modal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('modalVideo');
+
+        function renderYoga(posesToRender) {
+            container.innerHTML = '';
+            posesToRender.forEach(pose => {
+                const card = document.createElement('div');
+                card.className = 'dashboard-card';
+                card.style.padding = '0';
+                card.style.overflow = 'hidden';
+                card.style.cursor = 'pointer';
+                card.style.flexDirection = 'column';
+                card.style.alignItems = 'flex-start';
+                card.onclick = () => openModal(pose);
+
+                card.innerHTML = `
+                    <div style="height: 180px; width: 100%; position: relative;">
+                        <img src="${pose.image}" alt="${pose.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; top: 10px; right: 10px; background: var(--primary); color: white; padding: 4px 10px; border-radius: 20px; font-size: 11px;">${pose.level}</div>
+                    </div>
+                    <div style="padding: 15px;">
+                        <h3 style="margin: 0; font-size: 16px;">${pose.name}</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">${pose.description}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openModal(pose) {
+            document.getElementById('modalTitle').innerText = pose.name;
+            document.getElementById('modalDesc').innerText = pose.description;
+            videoPlayer.src = (pose.videoUrl || 'https://www.youtube.com/embed/v7AYKMP6rOE') + '?autoplay=1';
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            videoPlayer.src = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function filterYoga(level) {
+            document.querySelectorAll('.category-filters button').forEach(btn => {
+                btn.className = btn.innerText === level ? 'btn-primary' : 'btn-glass';
+            });
+
+            if (level === 'All') {
+                renderYoga(yogaPoses);
+            } else {
+                renderYoga(yogaPoses.filter(p => p.level === level));
+            }
+        }
+
+        renderYoga(yogaPoses);
+    </script>
+</body>
+
+</html>

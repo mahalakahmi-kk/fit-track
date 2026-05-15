@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Gym Workouts - FitGenie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js & Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>FitTrack</span> ⚡
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="workouts.html" class="active"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+                <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+                <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+                <li><a href="coach.html"><i class="fas fa-video"></i> Coach Portal</a></li>
+                <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+            </ul>
+            <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i>
+                Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header" style="margin-bottom: 20px;">
+                <div class="page-title">
+                    <h1>Gym Training 🏋️</h1>
+                    <p>Select an exercise to view detailed video instructions and targeted muscle groups.</p>
+                </div>
+            </div>
+
+            <div class="workout-detail-container">
+                <!-- Muscle Visualizer (Left) -->
+                <div class="muscle-visualizer">
+                    <div id="three-canvas-container"></div>
+
+                    <!-- HUD Overlay -->
+                    <div class="hud-overlay">
+                        <div class="hud-scanner"></div>
+
+                        <!-- Corners -->
+                        <div class="hud-corner tl"></div>
+                        <div class="hud-corner tr"></div>
+                        <div class="hud-corner bl"></div>
+                        <div class="hud-corner br"></div>
+
+                        <!-- Info Circles -->
+                        <div class="hud-circle" style="width: 80px; height: 80px; top: 15%; right: 10%;"></div>
+                        <div class="hud-circle" style="width: 120px; height: 120px; bottom: 20%; left: 5%;"></div>
+
+                        <div class="hud-analysing">
+                            <div class="hud-text">ANALYSING...</div>
+                            <div class="hud-progress-bar"></div>
+                            <p id="muscle-label"
+                                style="margin-top: 15px; color: #3b82f6; font-family: monospace; font-size: 14px; letter-spacing: 2px;">
+                                READY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercise List (Right) -->
+                <div class="workout-list-container" id="gym-exercise-list">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Video Modal -->
+            <div class="workout-modal" id="videoModal">
+                <div class="workout-modal-content">
+                    <div class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="modal-video-container">
+                        <iframe id="modalVideo" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="aspect-ratio: 16/9; border-radius: 12px;"></iframe>
+                    </div>
+                    <div class="modal-info">
+                        <h3 id="modalTitle">Exercise Name</h3>
+                        <div style="display: flex; gap: 20px; margin: 15px 0;">
+                            <span class="btn-glass" style="padding: 5px 15px; font-size: 12px;"><i
+                                    class="fas fa-layer-group"></i> Sets: <strong id="modalSets"></strong></span>
+                            <span class="btn-glass" style="padding: 5px 15px; font-size: 12px;"><i
+                                    class="fas fa-redo"></i> Reps: <strong id="modalReps"></strong></span>
+                            <span class="btn-glass" style="padding: 5px 15px; font-size: 12px;"><i
+                                    class="fas fa-dumbbell"></i> Weight: <strong id="modalWeight"></strong></span>
+                        </div>
+                        <p id="modalDesc">Explanation goes here.</p>
+                        <a id="modalProLink" href="#" class="btn-primary" style="margin-top: 20px; display: inline-block; width: 100%; text-align: center;">View Pro Video & Muscle Map</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+  <nav class="mobile-nav" style="display: none;">
+    <a href="dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="workouts.html" class="nav-item active">
+      <i class="fas fa-dumbbell"></i>
+      <span>Train</span>
+    </a>
+    <a href="nutrition.html" class="nav-item">
+      <i class="fas fa-apple-alt"></i>
+      <span>Eat</span>
+    </a>
+    <a href="assistant.html" class="nav-item">
+      <i class="fas fa-robot"></i>
+      <span>AI Coach</span>
+    </a>
+    <a href="bmi.html" class="nav-item">
+      <i class="fas fa-weight"></i>
+      <span>BMI</span>
+    </a>
+    <a href="coach.html" class="nav-item">
+      <i class="fas fa-user-tie"></i>
+      <span>Portal</span>
+    </a>
+    <a href="settings.html" class="nav-item">
+      <i class="fas fa-cog"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <script src="js/auth.js"></script>
+    <script src="js/gym-data.js"></script>
+    <script src="js/three-viewer.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('cat');
+        
+        if (category) {
+            document.querySelector('.page-title h1').innerText = category.toUpperCase() + ' TRAINING 🏋️';
+        }
+
+        const listContainer = document.getElementById('gym-exercise-list');
+        const muscleLabel = document.getElementById('muscle-label');
+        const modal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('modalVideo');
+
+        // Initialize Three.js Viewer
+        const threeViewer = new ThreeViewer('three-canvas-container');
+
+        function renderExercises() {
+            const filtered = category ? gymWorkouts.filter(ex => ex.muscleGroup.toLowerCase().includes(category.toLowerCase())) : gymWorkouts;
+            
+            filtered.forEach(ex => {
+                const item = document.createElement('div');
+                item.className = 'exercise-item';
+
+                item.innerHTML = `
+                    <div class="exercise-info">
+                        <h4>${ex.name}</h4>
+                        <p>${ex.muscleGroup}</p>
+                    </div>
+                    <div class="exercise-stats">
+                        <div><span class="highlight">${ex.sets}</span> SETS | <span class="highlight">${ex.reps}</span> REPS</div>
+                        <div style="margin-top: 5px;">${ex.weight}</div>
+                    </div>
+                `;
+
+                item.addEventListener('mouseenter', () => {
+                    muscleLabel.innerText = ex.muscleGroup.toUpperCase();
+                    threeViewer.highlightMuscles(ex.muscleGroup);
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    muscleLabel.innerText = 'READY';
+                    threeViewer.highlightMuscles('');
+                });
+
+                item.onclick = () => openModal(ex);
+
+                listContainer.appendChild(item);
+            });
+        }
+
+        function openModal(exercise) {
+            document.getElementById('modalTitle').innerText = exercise.name;
+            document.getElementById('modalSets').innerText = exercise.sets;
+            document.getElementById('modalReps').innerText = exercise.reps;
+            document.getElementById('modalWeight').innerText = exercise.weight;
+            document.getElementById('modalDesc').innerText = exercise.description;
+            
+            // Map exercise name to ID for the pro page
+            let exId = 'pushups';
+            const name = exercise.id.toLowerCase();
+            if (name.includes('bench-press')) exId = 'bench-press';
+            else if (name.includes('deadlift')) exId = 'deadlift';
+            else if (name.includes('shoulder-press')) exId = 'shoulder-press';
+            else if (name.includes('squat')) exId = 'squats';
+            else if (name.includes('plank')) exId = 'plank';
+            else if (name.includes('push-up') || name.includes('pushup')) exId = 'pushups';
+            
+            document.getElementById('modalProLink').href = `exercise-detail.html?id=${exId}`;
+
+            videoPlayer.src = exercise.videoUrl + '?autoplay=1';
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            videoPlayer.src = '';
+        }
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        renderExercises();
+    </script>
+</body>
+
+</html>

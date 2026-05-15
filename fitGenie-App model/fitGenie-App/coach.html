@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
+  <title>Coach Portal - FitGenie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src='https://8x8.vc/vpaas-magic-cookie-9ef96a2b8e3a4e9a8b8e3a4e9b8e3a4e/external_api.js'></script>
+  <style>
+    .coach-container {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 100px);
+      gap: 20px;
+    }
+    #meet-container {
+      flex-grow: 1;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      background: #000;
+      box-shadow: var(--shadow-premium);
+    }
+    .coach-info-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(var(--glass-blur));
+      border-radius: 20px;
+      border: 1px solid var(--border-glass);
+    }
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(0, 255, 163, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <span>FitGenie</span> ⚡
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="workouts.html"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+        <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="bmi.html"><i class="fas fa-weight"></i> BMI Tracker</a></li>
+        <li><a href="nutrition.html"><i class="fas fa-apple-alt"></i> Nutrition</a></li>
+        <li><a href="coach.html" class="active"><i class="fas fa-video"></i> Coach Portal</a></li>
+        <li><a href="assistant.html"><i class="fas fa-robot"></i> AI Coach</a></li>
+      </ul>
+      <a href="#" class="logout-link" onclick="logoutUser(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div class="page-title">
+          <h1>Coach Interaction Portal 🎥</h1>
+          <p>Real-time personalized guidance from your fitness mentor.</p>
+        </div>
+        <div class="status-badge">Online & Ready</div>
+      </div>
+
+      <div class="coach-container">
+        <div class="coach-info-panel">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="avatar" style="width: 60px; height: 60px; font-size: 24px;">CP</div>
+            <div>
+              <h3 style="margin-bottom: 4px;">Coach Pro</h3>
+              <p style="color: var(--text-muted); font-size: 14px;">Specialist in Strength & Conditioning</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 15px;">
+            <button class="btn-glass"><i class="fas fa-calendar-alt"></i> Schedule</button>
+            <button class="btn-primary" onclick="startMeeting()"><i class="fas fa-phone"></i> Join Session</button>
+          </div>
+        </div>
+
+        <div id="meet-container">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted);">
+            <i class="fas fa-video-slash" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+            <p>Click "Join Session" to start the interaction</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" style="display: none;">
+    <a href="dashboard.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="workouts.html" class="nav-item">
+      <i class="fas fa-dumbbell"></i>
+      <span>Train</span>
+    </a>
+    <a href="nutrition.html" class="nav-item">
+      <i class="fas fa-apple-alt"></i>
+      <span>Eat</span>
+    </a>
+    <a href="assistant.html" class="nav-item">
+      <i class="fas fa-robot"></i>
+      <span>AI Coach</span>
+    </a>
+    <a href="bmi.html" class="nav-item">
+      <i class="fas fa-weight"></i>
+      <span>BMI</span>
+    </a>
+    <a href="progress.html" class="nav-item">
+      <i class="fas fa-chart-line"></i>
+      <span>Trends</span>
+    </a>
+    <a href="coach.html" class="nav-item active">
+      <i class="fas fa-user-tie"></i>
+      <span>Portal</span>
+    </a>
+    <a href="settings.html" class="nav-item">
+      <i class="fas fa-cog"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <script src="js/auth.js"></script>
+  <script src="js/coach.js"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+/* Mobile Elite Navigation - Responsive Overrides */
+html, body {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 1024px) {
+  /* One-Click Installation Banner */
+  #installBanner {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    padding: 15px 20px;
+    border-radius: 20px;
+    color: white;
+    z-index: 10000;
+    box-shadow: 0 10px 40px rgba(0, 255, 163, 0.5);
+    align-items: center;
+    justify-content: space-between;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-120%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Sidebar Transformation */
+  .sidebar {
+    display: none !important;
+  }
+
+  /* Bottom Navigation - Premium Android Precision (8-Item Elite) */
+  .mobile-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: rgba(10, 15, 28, 0.98); 
+    backdrop-filter: blur(25px);
+    border-top: 1px solid rgba(0, 255, 163, 0.15);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 0 2px;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -15px 50px rgba(0,0,0,0.9);
+  }
+
+  .nav-item {
+    flex: 1; /* Guaranteed 12.5% width for all 8 items */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 2px;
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    font-size: 7.5px; /* High density for 8 items */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1px;
+    transition: all 0.3s ease;
+    min-width: 0;
+  }
+
+  .nav-item i {
+    font-size: 18px;
+    margin-bottom: 1px;
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+    background: radial-gradient(circle at center, rgba(0, 255, 163, 0.12) 0%, transparent 70%);
+  }
+
+  .nav-item.active i {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 8px var(--primary));
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 15px !important;
+    padding-bottom: 110px !important;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  /* Card and Panel Polish */
+  .dashboard-card, .glass-panel, .workout-card {
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    margin-bottom: 20px !important;
+  }
+
+  .hamburger-btn, .mic-btn {
+    display: none !important; /* Remove redundant controls */
+  }
+
+  /* App-Style Card Layouts */
+  .dashboard-card, .status-card, .insight-card {
+    width: 100% !important;
+    margin-bottom: 15px !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+  }
+
+  .page-header {
+    margin-bottom: 25px !important;
+  }
+
+  .page-title h1 {
+    font-size: 22px !important;
+  }
+
+  /* Page Header - Professional Spacing (No Overlap) */
+  .page-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 20px 0 !important;
+    margin-bottom: 25px !important;
+    width: 100% !important;
+    gap: 15px;
+  }
+
+  .page-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .page-title h1, .page-title h2 {
+    font-size: 20px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-profile {
+    flex-shrink: 0 !important;
+    margin-left: auto;
+  }
+
+  /* Bottom Navigation - Ultra High Density (8 Items) */
+  .mobile-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 68px; /* Slightly shorter for tighter look */
+    background: rgba(10, 15, 28, 0.98); 
+    backdrop-filter: blur(30px);
+    border-top: 1px solid rgba(0, 255, 163, 0.1);
+    z-index: 9999;
+    padding: 0 5px;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.8);
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: rgba(255, 255, 255, 0.35);
+    text-decoration: none;
+    font-size: 7px; /* Fine-tuned for 8 items */
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    min-width: 0;
+  }
+
+  .nav-item i {
+    font-size: 16px;
+  }
+
+  /* Card and Input Standardization */
+  .dashboard-card, .glass-panel, .calorie-form-card, .bmi-card {
+    padding: 24px !important;
+    border-radius: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  input, select, textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Nutrition AI Button Alignment */
+  .nutrition-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Nutrition Search Bar - Prevent Right Overflow */
+  .form-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+  }
+
+  .form-container > div {
+    flex-wrap: wrap !important;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="number"] {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .form-container .btn-primary {
+    width: 100% !important;
+    margin-top: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Coach Portal - Stack Layout on Mobile */
+  .coach-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .coach-info-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .coach-info-panel > div {
+    flex-wrap: wrap !important;
+  }
+
+  .coach-info-panel .btn-glass,
+  .coach-info-panel .btn-primary {
+    flex: 1 !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+  }
+
+  .status-badge {
+    font-size: 11px !important;
+    padding: 6px 12px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  #meet-container {
+    width: 100% !important;
+    min-height: 300px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Gym/Exercise Page - Stack Vertically on Mobile */
+  .workout-detail-container {
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 15px !important;
+  }
+
+  .muscle-visualizer {
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  .workout-list-container {
+    width: 100% !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Exercise Cards - Prevent Text Overflow */
+  .exercise-item {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 15px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .exercise-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .exercise-info h4 {
+    font-size: 15px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .exercise-info p {
+    font-size: 12px !important;
+  }
+
+  .exercise-stats {
+    flex-shrink: 0 !important;
+    text-align: right !important;
+    font-size: 12px !important;
+    min-width: 70px !important;
+  }
+
+  /* Grid/Dashboard Resets */
+  .grid-container {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+
+  .ai-dashboard {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    gap: 20px !important;
+  }
+
+  .tracker-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Global Overflow Guard */
+  *, *::before, *::after {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  img, video, canvas, iframe {
+    max-width: 100% !important;
+    height: auto;
+  }
+}

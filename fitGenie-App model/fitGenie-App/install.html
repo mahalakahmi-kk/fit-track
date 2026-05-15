@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Install FitTrack Elite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #0a0f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .store-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00ffa3, #3b82f6);
+            border-radius: 22px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 255, 163, 0.3);
+        }
+        .install-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            text-align: left;
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+        .step-num {
+            background: var(--primary);
+            color: black;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .qr-placeholder {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="store-card">
+        <div class="app-icon">
+            <i class="fas fa-bolt"></i>
+        </div>
+        <h1 style="font-size: 28px; margin-bottom: 5px;">FitTrack Elite</h1>
+        <p style="color: var(--text-muted); font-size: 14px;">Official High-Fidelity App</p>
+
+        <div class="install-step">
+            <div class="step-num">1</div>
+            <div>
+                <strong style="display: block; color: white;">Open in Chrome</strong>
+                <span style="font-size: 13px; color: var(--text-muted);">Ensure you are using Google Chrome on Android.</span>
+            </div>
+        </div>
+
+        <div class="install-step">
+            <div class="step-num">2</div>
+            <div>
+                <strong style="display: block; color: white;">Tap Menu</strong>
+                <span style="font-size: 13px; color: var(--text-muted);">Tap the three dots (⋮) in the top-right corner.</span>
+            </div>
+        </div>
+
+        <div class="install-step">
+            <div class="step-num">3</div>
+            <div>
+                <strong style="display: block; color: white;">Install App</strong>
+                <span style="font-size: 13px; color: var(--text-muted);">Select "Install App" or "Add to Home Screen".</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Already on your phone? Scan to sync:</p>
+            <div class="qr-placeholder" id="qrContainer">
+                <!-- QR Code will be rendered here -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://10.205.203.218:5501" alt="QR Link">
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="btn-primary" style="display: block; margin-top: 40px; text-decoration: none;">Launch Web Dashboard</a>
+    </div>
+</body>
+</html>

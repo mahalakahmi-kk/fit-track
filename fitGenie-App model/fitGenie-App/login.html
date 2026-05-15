@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0f1c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <title>Login - FitTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>FitTrack</h1>
+    </header>
+
+    <div class="auth-wrapper">
+        <section class="form-container glass-panel">
+            <h2 style="margin-bottom: 10px; font-size: 28px;">Welcome Back</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Login to track your fitness.</p>
+
+            <!-- Real Google Login Button Container -->
+            <div id="googleBtnContainer" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>
+
+            <!-- Fallback Mock Button (visible if Client ID not set) -->
+            <button id="mockGoogleBtn" class="google-btn" onclick="signInWithGoogle()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo"
+                    width="20">
+                Continue with Google
+            </button>
+
+            <div class="divider">OR</div>
+
+            <!-- Classic Login Form -->
+            <div class="input-group">
+                <input id="email" type="email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <input id="password" type="password" placeholder="Password">
+            </div>
+
+            <button id="loginBtn" class="btn-primary" style="width: 100%; margin-top: 10px;"
+                onclick="loginUser()">Login</button>
+
+            <p style="margin-top: 25px; font-size: 14px; color: var(--text-muted);">
+                Don’t have an account?
+                <a href="register.html" class="text-primary" style="font-weight: 600;">Create one</a>
+            </p>
+        </section>
+    </div>
+
+    <!-- Official Installation Portal Link -->
+    <div style="margin-top: 30px; text-align: center;">
+        <p style="color: rgba(255,255,255,0.4); font-size: 13px; margin-bottom: 12px; font-weight: 500;">PREMIUM MOBILE EXPERIENCE</p>
+        <a href="install.html" style="display: inline-flex; align-items: center; gap: 12px; background: rgba(0, 255, 163, 0.08); border: 1px solid rgba(0, 255, 163, 0.2); padding: 12px 24px; border-radius: 100px; color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s ease;">
+            <i class="fas fa-mobile-alt"></i>
+            Install Professional App
+        </a>
+    </div>
+
+    <!-- Auth Logic -->
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <title>Create Account - FitTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>FitTrack</h1>
+    </header>
+
+    <div class="auth-wrapper">
+        <section class="form-container glass-panel">
+            <h2 style="margin-bottom: 10px; font-size: 28px;">Create Account</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Start your fitness journey today.</p>
+
+            <!-- Real Google Register Button Container -->
+            <div id="googleBtnContainer" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>
+
+            <!-- Fallback Mock Button (visible if Client ID not set) -->
+            <button id="mockGoogleBtn" class="google-btn" onclick="signInWithGoogle()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo"
+                    width="20">
+                Continue with Google
+            </button>
+
+            <div class="divider">OR</div>
+
+            <!-- Classic Register Form -->
+            <div class="input-group">
+                <input type="text" placeholder="Full Name">
+            </div>
+            <div class="input-group">
+                <input id="email" type="email" placeholder="Email Address">
+            </div>
+            <div class="input-group">
+                <input id="password" type="password" placeholder="Password">
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 10px;"
+                onclick="registerUser()">Register</button>
+
+            <p style="margin-top: 25px; font-size: 14px; color: var(--text-muted);">
+                Already have an account?
+                <a href="login.html" class="text-primary" style="font-weight: 600;">Login</a>
+            </p>
+        </section>
+    </div>
+
+    <!-- Auth Logic -->
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
