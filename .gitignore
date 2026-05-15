@@ -1,0 +1,19 @@
+# Build artifacts
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
